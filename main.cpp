@@ -34,11 +34,11 @@ void makeLine()
 
 int** makeMatrix(int x, int y) 
 {
-    int** matrix = new int*[x];
+    int** matrix = (int**) malloc(x * sizeof(int*));
 
     for (int i = 0; i < x; i++) 
     {
-        matrix[i] = new int[y];
+        matrix[i] = (int*) (malloc(y * sizeof(int)));
     }
     return matrix;
 }
@@ -70,9 +70,9 @@ void deleteMatrix(int** matrix, int x)
 {
     for (int i = 0; i < x; i++) 
     {
-        delete[] matrix[i];
+        free(matrix[i]);
     }
-    delete[] matrix;
+    free(matrix);
 }
 
 int main(int argc, char* argv[]) 
